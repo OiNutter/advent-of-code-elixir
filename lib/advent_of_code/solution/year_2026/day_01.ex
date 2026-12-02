@@ -1,5 +1,7 @@
 defmodule AdventOfCode.Solution.Year2026.Day01 do
-  def get_counts(input) do
+  use AdventOfCode.Solution.SharedParse
+
+  def parse(input) do
     input
     |> String.split("\n", trim: true)
     |> Enum.reduce(Map.new(), fn id, acc ->
@@ -9,15 +11,15 @@ defmodule AdventOfCode.Solution.Year2026.Day01 do
     |> Enum.sort_by(fn {_id, count} -> -count end)
   end
 
-  def part1(input) do
-    get_counts(input)
+  def part1(counts) do
+    counts
     |> Enum.slice(0, 3)
     |> Enum.map(fn {id, _count} -> String.to_integer(id) end)
     |> Enum.product()
   end
 
-  def part2(input) do
-    get_counts(input)
+  def part2(counts) do
+    counts
     |> Enum.reverse()
     |> Enum.slice(0, 3)
     |> Enum.map(fn {id, _count} -> String.to_integer(id) end)
