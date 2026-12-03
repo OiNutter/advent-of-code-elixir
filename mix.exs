@@ -5,7 +5,7 @@ defmodule AdventOfCode.MixProject do
     [
       app: :advent_of_code,
       version: "0.1.0",
-      elixir: "~> 1.17",
+      elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       deps: deps()
     ]
@@ -27,7 +27,7 @@ defmodule AdventOfCode.MixProject do
       {:memoize, "~> 1.4.3"},
       {:combination, "~> 0.0.3"},
       {:seg_seg, "~> 1.0.0"},
-      {:dantzig, github: "Pascal736/dantzig", branch: "add-variable-type-support"}
+      {:dantzig, "~> 0.1"}
     ]
   end
 end
