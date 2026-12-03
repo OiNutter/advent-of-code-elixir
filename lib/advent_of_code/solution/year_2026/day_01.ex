@@ -4,25 +4,21 @@ defmodule AdventOfCode.Solution.Year2026.Day01 do
   def parse(input) do
     input
     |> String.split("\n", trim: true)
-    |> Enum.reduce(Map.new(), fn id, acc ->
-      Map.update(acc, id, 1, &(&1 + 1))
-    end)
-    |> Map.to_list()
-    |> Enum.sort_by(fn {_id, count} -> -count end)
+    |> Enum.map(&String.to_integer/1)
+    |> Enum.frequencies()
   end
 
   def part1(counts) do
     counts
-    |> Enum.slice(0, 3)
-    |> Enum.map(fn {id, _count} -> String.to_integer(id) end)
-    |> Enum.product()
+    |> Enum.sort_by(&elem(&1, 1), :desc)
+    |> Enum.take(3)
+    |> Enum.product_by(&elem(&1, 0))
   end
 
   def part2(counts) do
     counts
-    |> Enum.reverse()
-    |> Enum.slice(0, 3)
-    |> Enum.map(fn {id, _count} -> String.to_integer(id) end)
-    |> Enum.product()
+    |> Enum.sort_by(&elem(&1, 1), :asc)
+    |> Enum.take(3)
+    |> Enum.product_by(&elem(&1, 0))
   end
 end
