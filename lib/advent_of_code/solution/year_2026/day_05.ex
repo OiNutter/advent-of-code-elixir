@@ -9,22 +9,19 @@ defmodule AdventOfCode.Solution.Year2026.Day05 do
       button == "oct" ->
         Integer.to_string(display, 8) |> String.to_integer()
 
-      Regex.match?(~r/^[0-9]$/, button) ->
+      String.length(button) == 1 ->
         display * 10 + String.to_integer(button)
 
-      Regex.match?(~r/^(\*|\/)[0-9]$/, button) ->
-        case String.at(button, 0) do
-          "*" ->
-            display * String.to_integer(String.slice(button, 1..-1//1))
+      String.starts_with?(button, "*") ->
+        display * String.to_integer(String.slice(button, 1..-1//1))
 
-          "/" ->
-            Integer.floor_div(
-              display,
-              String.to_integer(String.slice(button, 1..-1//1))
-            )
-        end
+      String.starts_with?(button, "/") ->
+        Integer.floor_div(
+          display,
+          String.to_integer(String.slice(button, 1..-1//1))
+        )
 
-      Regex.match?(~r/^[0-9]->[0-9]$/, button) ->
+      true ->
         digits =
           button
           |> String.split("->")
@@ -67,9 +64,10 @@ defmodule AdventOfCode.Solution.Year2026.Day05 do
 
   def parse(input) do
     buttons =
-      ~r/(\[(oct|bksp|(?:\*|\/)?[0-9]|[0-9]->[0-9])\])+/
-      |> Regex.scan(input)
-      |> Enum.map(fn group -> group |> Enum.at(2) end)
+      input
+      |> String.trim()
+      |> String.split(" ", trim: true)
+      |> Enum.map(&String.slice(&1, 1..-2//1))
 
     {buttons, MapSet.new([0])}
   end
