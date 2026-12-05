@@ -1,4 +1,6 @@
 defmodule AdventOfCode.Solution.Year2026.Day05 do
+  use AdventOfCode.Solution.SharedParse
+
   defp do_button_press(button, display) do
     cond do
       button == "bksp" ->
@@ -63,14 +65,16 @@ defmodule AdventOfCode.Solution.Year2026.Day05 do
     end
   end
 
-  def part1(input) do
+  def parse(input) do
     buttons =
       ~r/(\[(oct|bksp|(?:\*|\/)?[0-9]|[0-9]->[0-9])\])+/
       |> Regex.scan(input)
       |> Enum.map(fn group -> group |> Enum.at(2) end)
 
-    seen = MapSet.new([0])
+    {buttons, MapSet.new([0])}
+  end
 
+  def part1({buttons, seen}) do
     buttons
     |> Enum.reduce(seen, fn button, results ->
       push_button(button, buttons, 0, 0, results)
@@ -78,14 +82,7 @@ defmodule AdventOfCode.Solution.Year2026.Day05 do
     |> Enum.sum()
   end
 
-  def part2(input) do
-    buttons =
-      ~r/(\[(oct|bksp|(?:\*|\/)?[0-9]|[0-9]->[0-9])\])+/
-      |> Regex.scan(input)
-      |> Enum.map(fn group -> group |> Enum.at(2) end)
-
-    seen = MapSet.new([0])
-
+  def part2({buttons, seen}) do
     buttons
     |> Enum.reduce(seen, fn button, results ->
       push_button(button, buttons, 0, results)
