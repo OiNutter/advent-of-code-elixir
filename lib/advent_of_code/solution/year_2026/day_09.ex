@@ -36,7 +36,7 @@ defmodule AdventOfCode.Solution.Year2026.Day09 do
     end
   end
 
-  defp populate_board2(board, check_loops \\ false) do
+  defp populate_board(board, check_loops \\ false) do
     updated =
       board
       |> Enum.reduce(board, fn {{x, y}, conns}, acc ->
@@ -66,7 +66,7 @@ defmodule AdventOfCode.Solution.Year2026.Day09 do
         end
       end)
 
-    if updated == board, do: updated, else: populate_board2(updated, check_loops)
+    if updated == board, do: updated, else: populate_board(updated, check_loops)
   end
 
   def parse(input) do
@@ -80,36 +80,32 @@ defmodule AdventOfCode.Solution.Year2026.Day09 do
       |> String.to_charlist()
       |> Enum.with_index()
       |> Enum.reduce(acc, fn {char, x}, acc ->
-        Map.put(acc, {x, y}, char)
+        connections =
+          case char do
+            ?. -> [up, down, left, right]
+            ?# -> []
+            ?F -> [right, down]
+            ?7 -> [left, down]
+            ?L -> [up, right]
+            ?J -> [up, left]
+            ?| -> [up, down]
+            ?- -> [left, right]
+          end
+
+        Map.put(acc, {x, y}, connections |> Enum.map(fn {dx, dy} -> {x + dx, y + dy} end))
       end)
     end)
-    |> Enum.map(fn {{x, y}, v} ->
-      connections =
-        case v do
-          ?. -> [up, down, left, right]
-          ?# -> []
-          ?F -> [right, down]
-          ?7 -> [left, down]
-          ?L -> [up, right]
-          ?J -> [up, left]
-          ?| -> [up, down]
-          ?- -> [left, right]
-        end
-
-      {{x, y}, connections |> Enum.map(fn {dx, dy} -> {x + dx, y + dy} end)}
-    end)
-    |> Enum.into(%{})
   end
 
   def part1(initial) do
     initial
-    |> populate_board2()
+    |> populate_board()
     |> calculate_cost()
   end
 
   def part2(initial) do
     initial
-    |> populate_board2(true)
+    |> populate_board(true)
     |> calculate_cost()
   end
 end
