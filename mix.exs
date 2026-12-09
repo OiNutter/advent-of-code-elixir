@@ -27,7 +27,10 @@ defmodule AdventOfCode.MixProject do
       {:memoize, "~> 1.4.3"},
       {:combination, "~> 0.0.3"},
       {:seg_seg, "~> 1.0.0"},
-      {:dantzig, "~> 0.1"}
+      {:dantzig, "~> 0.2"},
+      {:complex, "~> 0.7"},
+      {:nx, "~> 0.9"},
+      {:zee3, "~> 0.6.0"}
     ]
   end
 end
